@@ -1,0 +1,30 @@
+# Godot 4 cache & build artifacts
+.godot/
+*.tmp
+*.log
+
+# Android Gradle & exported binaries
+android/build/
+android/build/.gdignore
+build/*.apk
+build/*.aab
+build/*.idsig
+
+# Signing keystores (NEVER commit release keystores or passwords)
+*.keystore
+*.jks
+keystore.properties
+
+# Promo video temporary work & rendered outputs
+promo_video/work/
+promo_video/work_cinematic/
+promo_video/raw/
+promo_video/output/
+promo_video/kaggle*/
+promo_video/*.mp4
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
