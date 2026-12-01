@@ -1,0 +1,913 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/space_bg.gd" id="2_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(40, 740)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(540, 48)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glass"]
+bg_color = Color(0.086, 0.118, 0.212, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.62, 0.92, 0.28)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sector_1"]
+bg_color = Color(0.08, 0.12, 0.22, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.72, 0.98, 0.38)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sector_2"]
+bg_color = Color(0.14, 0.08, 0.14, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.56, 0.28, 0.38)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sector_3"]
+bg_color = Color(0.10, 0.07, 0.20, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.42, 0.98, 0.38)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.071, 0.098, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.68, 0.98, 0.45)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+bg_color = Color(0.09, 0.56, 0.88, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.85, 1, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+bg_color = Color(0.14, 0.19, 0.32, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.6, 0.88, 0.35)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+bg_color = Color(0.086, 0.118, 0.212, 0.52)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.48, 0.72, 0.22)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="SpaceBG" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+
+[node name="World" type="Node2D" parent="."]
+visible = false
+
+[node name="Walls" type="StaticBody2D" parent="World"]
+
+[node name="LeftWall" type="CollisionShape2D" parent="World/Walls"]
+position = Vector2(40, 490)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="RightWall" type="CollisionShape2D" parent="World/Walls"]
+position = Vector2(500, 490)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="FloorWall" type="CollisionShape2D" parent="World/Walls"]
+position = Vector2(270, 858)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Bumpers" type="Node2D" parent="World"]
+
+[node name="Balls" type="Node2D" parent="World"]
+
+[node name="FX" type="Node2D" parent="World"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HUDRoot" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_right = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HomeScreen" type="Control" parent="HUD/HUDRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopPills" type="HBoxContainer" parent="HUD/HUDRoot/HomeScreen"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="VersionPill" type="Label" parent="HUD/HUDRoot/HomeScreen/TopPills"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.78, 0.98, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "POCKET COSMOS"
+
+[node name="HomeBestPill" type="Label" parent="HUD/HUDRoot/HomeScreen/TopPills"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.901961, 0.427451, 1)
+theme_override_font_sizes/font_size = 14
+text = "BEST 0"
+horizontal_alignment = 2
+
+[node name="HeroBox" type="VBoxContainer" parent="HUD/HUDRoot/HomeScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -170.0
+offset_right = 210.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Kicker" type="Label" parent="HUD/HUDRoot/HomeScreen/HeroBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "DROP  •  MERGE  •  EVOLVE"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="HUD/HUDRoot/HomeScreen/HeroBox"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 46
+text = "POCKET
+COSMOS"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="HUD/HUDRoot/HomeScreen/HeroBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.94, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Combine living planets from Moonlet (2) to Singularity (1024)"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomActions" type="VBoxContainer" parent="HUD/HUDRoot/HomeScreen"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -270.0
+offset_right = -28.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="HomePlayBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "PLAY STAGE 1"
+
+[node name="HomeGoalHint" type="Label" parent="HUD/HUDRoot/HomeScreen/BottomActions"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "Goal: Make 1 × 32 (Ice Giant)"
+horizontal_alignment = 1
+
+[node name="ModeRow" type="HBoxContainer" parent="HUD/HUDRoot/HomeScreen/BottomActions"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HomeStagesBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions/ModeRow"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "STAGES (1–50)"
+
+[node name="HomeEndlessBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions/ModeRow"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "ENDLESS MODE"
+
+[node name="AudioRow" type="HBoxContainer" parent="HUD/HUDRoot/HomeScreen/BottomActions"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HomeMusicBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions/AudioRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "MUSIC: ON"
+
+[node name="HomeSfxBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions/AudioRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "SFX: ON"
+
+[node name="HomeGuideBtn" type="Button" parent="HUD/HUDRoot/HomeScreen/BottomActions/AudioRow"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "? GUIDE"
+
+[node name="StagesScreen" type="Control" parent="HUD/HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HUDRoot/StagesScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="HUD/HUDRoot/StagesScreen/VBox"]
+layout_mode = 2
+
+[node name="BackHomeBtn" type="Button" parent="HUD/HUDRoot/StagesScreen/VBox/Header"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "← Home"
+
+[node name="Title" type="Label" parent="HUD/HUDRoot/StagesScreen/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "COSMIC SECTORS"
+horizontal_alignment = 1
+
+[node name="StarsCount" type="Label" parent="HUD/HUDRoot/StagesScreen/VBox/Header"]
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.901961, 0.427451, 1)
+theme_override_font_sizes/font_size = 14
+text = "0 / 50 ★"
+horizontal_alignment = 2
+
+[node name="SectorsScroll" type="ScrollContainer" parent="HUD/HUDRoot/StagesScreen/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+scroll_deadzone = 12
+horizontal_scroll_mode = 0
+
+[node name="SectorsList" type="VBoxContainer" parent="HUD/HUDRoot/StagesScreen/VBox/SectorsScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="LegendCard" type="PanelContainer" parent="HUD/HUDRoot/StagesScreen/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/StagesScreen/VBox/LegendCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="LegendText" type="Label" parent="HUD/HUDRoot/StagesScreen/VBox/LegendCard/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.96, 0.92)
+theme_override_font_sizes/font_size = 11
+text = "🌍 Earth ×2  •  ☄️ Shatter Rocks via Nearby Merges  •  🧩 Puzzle Start
+⚡ Bumper  •  ↔ Patrol  •  ☁ Low-G  •  ⬇ Hyper-G  •  🏀 Pinball Walls"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StagesEndlessBtn" type="Button" parent="HUD/HUDRoot/StagesScreen/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "ENDLESS MODE  •  BEST 0"
+
+[node name="GameplayHUD" type="Control" parent="HUD/HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="HUD/HUDRoot/GameplayHUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 520.0
+offset_bottom = 98.0
+theme_override_constants/separation = 8
+
+[node name="ScoreCard" type="PanelContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/ScoreCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/ScoreCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ScoreTitle" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/ScoreCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.72, 0.94, 1)
+theme_override_font_sizes/font_size = 11
+text = "SCORE"
+
+[node name="ScoreValue" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/ScoreCard/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="BestValue" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/ScoreCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.7, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "BEST 0"
+
+[node name="GoalCard" type="PanelContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="TargetIcon" type="Control" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin/HBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="ModeLabel" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "ENDLESS"
+
+[node name="GoalText" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Make 1024"
+
+[node name="SubGoalText" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/GoalCard/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.76, 0.9, 1)
+theme_override_font_sizes/font_size = 11
+text = "Unlimited Drops"
+
+[node name="NextCard" type="PanelContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="Margin" type="MarginContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/NextCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar/NextCard/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 0
+
+[node name="NextTitle" type="Label" parent="HUD/HUDRoot/GameplayHUD/TopBar/NextCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.72, 0.94, 1)
+theme_override_font_sizes/font_size = 11
+text = "NEXT"
+horizontal_alignment = 1
+
+[node name="NextPreview" type="Control" parent="HUD/HUDRoot/GameplayHUD/TopBar/NextCard/Margin/VBox"]
+custom_minimum_size = Vector2(54, 48)
+layout_mode = 2
+
+[node name="ButtonsBox" type="VBoxContainer" parent="HUD/HUDRoot/GameplayHUD/TopBar"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="PauseButton" type="Button" parent="HUD/HUDRoot/GameplayHUD/TopBar/ButtonsBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "☰"
+
+[node name="MuteButton" type="Button" parent="HUD/HUDRoot/GameplayHUD/TopBar/ButtonsBox"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "SFX"
+
+[node name="BannerToast" type="Label" parent="HUD/HUDRoot/GameplayHUD"]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 104.0
+offset_right = 500.0
+offset_bottom = 136.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.901961, 0.427451, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+text = "NEW HIGH SCORE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EvolutionBar" type="PanelContainer" parent="HUD/HUDRoot/GameplayHUD"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -104.0
+offset_right = -212.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="EvolutionDraw" type="Control" parent="HUD/HUDRoot/GameplayHUD/EvolutionBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SweepBtn" type="Button" parent="HUD/HUDRoot/GameplayHUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -204.0
+offset_top = -104.0
+offset_right = -120.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "SWEEP 2·4
+(1 FREE)"
+
+[node name="EarthBtn" type="Button" parent="HUD/HUDRoot/GameplayHUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -114.0
+offset_top = -104.0
+offset_right = -20.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+text = "🌍 EARTH
+×3 LEFT"
+
+[node name="PausePanel" type="ColorRect" parent="HUD"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.08, 0.76)
+
+[node name="PanelBox" type="Panel" parent="HUD/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -210.0
+offset_right = 170.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PausePanel/PanelBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="HUD/PausePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "Resume"
+
+[node name="RestartBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Restart Run"
+
+[node name="AudioRow" type="HBoxContainer" parent="HUD/PausePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PauseMusicBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox/AudioRow"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "MUSIC: ON"
+
+[node name="PauseSfxBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox/AudioRow"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "SFX: ON"
+
+[node name="PauseStagesBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Cosmic Sectors (1–50)"
+
+[node name="PauseGuideBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "How to Play"
+
+[node name="PauseHomeBtn" type="Button" parent="HUD/PausePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Home Screen"
+flat = true
+
+[node name="ResultPanel" type="ColorRect" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.08, 0.68)
+
+[node name="PanelBox" type="Panel" parent="HUD/ResultPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -180.0
+offset_right = 175.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ResultPanel/PanelBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="HUD/ResultPanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "STAGE CLEAR!"
+horizontal_alignment = 1
+
+[node name="BestBadge" type="Label" parent="HUD/ResultPanel/PanelBox/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.901961, 0.427451, 1)
+theme_override_font_sizes/font_size = 14
+text = "★ NEW HIGH SCORE ★"
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="HUD/ResultPanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.89, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Score: 0
+Best: 0"
+horizontal_alignment = 1
+
+[node name="PrimaryBtn" type="Button" parent="HUD/ResultPanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "Next Stage"
+
+[node name="SecondaryBtn" type="Button" parent="HUD/ResultPanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "Cosmic Sectors"
+
+[node name="HomeBtn" type="Button" parent="HUD/ResultPanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "Home Screen"
+flat = true
+
+[node name="EndFX" type="Node2D" parent="HUD/ResultPanel"]
+
+[node name="GuidePanel" type="ColorRect" parent="HUD"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.08, 0.80)
+
+[node name="PanelBox" type="Panel" parent="HUD/GuidePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -275.0
+offset_right = 215.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GuidePanel/PanelBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HUD/GuidePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Card1" type="PanelContainer" parent="HUD/GuidePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="M" type="MarginContainer" parent="HUD/GuidePanel/PanelBox/VBox/Card1"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="L" type="Label" parent="HUD/GuidePanel/PanelBox/VBox/Card1/M"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "🎯 DROP & MERGE
+Drag to aim, release to drop. Touch two matching planets to evolve from 2 up to 1024!"
+autowrap_mode = 2
+
+[node name="Card2" type="PanelContainer" parent="HUD/GuidePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="M" type="MarginContainer" parent="HUD/GuidePanel/PanelBox/VBox/Card2"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="L" type="Label" parent="HUD/GuidePanel/PanelBox/VBox/Card2/M"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "🌍 EARTH (×2) WILDCARD
+Tap EARTH anytime to aim & drop it onto any planet (+1 tier). Run out? Watch an ad for +2 Earths!"
+autowrap_mode = 2
+
+[node name="Card3" type="PanelContainer" parent="HUD/GuidePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="M" type="MarginContainer" parent="HUD/GuidePanel/PanelBox/VBox/Card3"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="L" type="Label" parent="HUD/GuidePanel/PanelBox/VBox/Card3/M"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "⚡ HURDLES, METEORITES & GRAVITY
+● Pins deflect • ⚡ Bumpers bounce • ↔ Patrols slide • Merge next to ☄️ Meteorites to shatter them!"
+autowrap_mode = 2
+
+[node name="Card4" type="PanelContainer" parent="HUD/GuidePanel/PanelBox/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="M" type="MarginContainer" parent="HUD/GuidePanel/PanelBox/VBox/Card4"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="L" type="Label" parent="HUD/GuidePanel/PanelBox/VBox/Card4/M"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "🧹 SWEEP 2·4 & DANGER LINE
+Keep orbs below the red dashed line! Tap SWEEP 2·4 in a tight spot to clear tiny 2 & 4 orbs."
+autowrap_mode = 2
+
+[node name="GuideCloseBtn" type="Button" parent="HUD/GuidePanel/PanelBox/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "GOT IT!"
